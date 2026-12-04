@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book World</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f3ff;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #4c1d95;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav h1 {
+            margin-bottom: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        /* Welcome Section */
+        .hero {
+            background-color: #8b5cf6;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #facc15;
+            color: #333;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Books Section */
+        .books {
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .books h2 {
+            color: #4c1d95;
+            margin-bottom: 30px;
+        }
+
+        .book-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .book {
+            background-color: white;
+            width: 230px;
+            padding: 25px 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+            transition: transform 0.3s;
+        }
+
+        .book:hover {
+            transform: translateY(-5px);
+        }
+
+        .book .cover {
+            background-color: #ddd6fe;
+            font-size: 55px;
+            padding: 25px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .book h3 {
+            color: #4c1d95;
+            margin-bottom: 10px;
+        }
+
+        .book p {
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #7c3aed;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .about p {
+            max-width: 650px;
+            margin: 15px auto;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .contact p {
+            margin: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #4c1d95;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .book {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDrp8MAqK2xrJiMZl61B5H1NTkh0AqnpPw",
+    authDomain: "book-world-c54f2.firebaseapp.com",
+    projectId: "book-world-c54f2",
+    storageBucket: "book-world-c54f2.firebasestorage.app",
+    messagingSenderId: "405669316579",
+    appId: "1:405669316579:web:3efb963bd47e9a544cc2d6",
+    measurementId: "G-TGXVXY50DD"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>📚 Book World</h1>
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <h2>Welcome to Book World</h2>
+        <p>Discover amazing stories and explore the world of knowledge.</p>
+        <a href="#books" class="btn">Explore Books</a>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books" id="books">
+        <h2>Our Popular Books</h2>
+
+        <div class="book-container">
+
+            <div class="book">
+                <div class="cover">📘</div>
+                <h3>Learn HTML</h3>
+                <p>A beginner's guide to website development.</p>
+                <p class="price">₹299</p>
+            </div>
+
+            <div class="book">
+                <div class="cover">📕</div>
+                <h3>Java Basics</h3>
+                <p>Learn programming and object-oriented concepts.</p>
+                <p class="price">₹399</p>
+            </div>
+
+            <div class="book">
+                <div class="cover">📗</div>
+                <h3>Python Guide</h3>
+                <p>Start your coding journey with Python.</p>
+                <p class="price">₹349</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>
+            Book World is a simple online book store where readers
+            can discover books about programming, education and
+            personal development.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: bookworld@example.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Location: Ludhiana, Punjab</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Book World | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
